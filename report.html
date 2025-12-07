@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Autonomous Mobile Manipulator Project Report</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #000;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+        /* Cover Page Styles */
+        .cover-page {
+            text-align: center;
+            margin-top: 100px;
+            margin-bottom: 200px;
+            border: 2px solid #333;
+            padding: 50px;
+        }
+        .university-name {
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+        }
+        .project-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .subtitle {
+            font-size: 18px;
+            margin-bottom: 80px;
+            font-style: italic;
+        }
+        .student-info {
+            font-size: 16px;
+            margin-top: 50px;
+            text-align: right;
+        }
+        
+        /* Content Styles */
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #34495e;
+            font-weight: bold;
+        }
+        p {
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+        ul {
+            margin-bottom: 15px;
+        }
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            border: 2px dashed #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            color: #666;
+            font-weight: bold;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            font-family: 'Courier New', monospace;
+        }
+        .page-break {
+            page-break-after: always;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover-page">
+        <div class="university-name">[UNIVERSITY NAME PLACEHOLDER]</div>
+        <div class="university-name">Department of Mechatronics & Robotics Engineering</div>
+        
+        <div class="project-title">Autonomous Navigation & Control System</div>
+        <div class="subtitle">Design and Implementation of Lane Keeping and Obstacle Avoidance Algorithms using ROS 2 Jazzy</div>
+
+        <div class="student-info">
+            <p><strong>Prepared By:</strong> Mohamed Ahmed</p>
+            <p><strong>Supervised By:</strong> [Supervisor Name]</p>
+            <p><strong>Date:</strong> December 7, 2025</p>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>Table of Contents</h1>
+    <ol>
+        <li><strong>Introduction</strong></li>
+        <li><strong>System Architecture</strong>
+            <ul>
+                <li>Hardware Description (URDF)</li>
+                <li>Software Stack (ROS 2 & Gazebo)</li>
+            </ul>
+        </li>
+        <li><strong>Control Strategy: Phase 1 (Lane Keeping)</strong>
+            <ul>
+                <li>Computer Vision Pipeline</li>
+                <li>Line Detection Logic</li>
+            </ul>
+        </li>
+        <li><strong>Control Strategy: Phase 2 (Obstacle Avoidance)</strong>
+            <ul>
+                <li>Sensor Fusion & Cartesian Filtering</li>
+                <li>Zone-Based State Machine</li>
+                <li>Adaptive PD Controller</li>
+            </ul>
+        </li>
+        <li><strong>Implementation & Results</strong></li>
+        <li><strong>Conclusion</strong></li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <h1>1. Introduction</h1>
+    <p>
+        Autonomous Mobile Robots (AMRs) are rapidly becoming essential in industrial logistics and smart environments. The core capability of such robots lies in their ability to perceive their environment and make navigation decisions in real-time.
+    </p>
+    <p>
+        This project focuses on the design and implementation of a control system for a differential drive robot using the <strong>ROS 2 Jazzy Jalisco</strong> framework and <strong>Gazebo Harmonic</strong> simulation. The project is divided into two distinct operational phases:
+    </p>
+    <ul>
+        <li><strong>Phase 1:</strong> Vision-based Lane Keeping with autonomous stop detection.</li>
+        <li><strong>Phase 2:</strong> Lidar-based Obstacle Avoidance involving autonomous lane changing and precision maneuvering.</li>
+    </ul>
+
+    <h1>2. System Architecture</h1>
+    <p>
+        The system is built upon a modular ROS 2 architecture, separating perception, logic, and actuation.
+    </p>
+
+    <h2>2.1 Robot Description (URDF)</h2>
+    <p>
+        The robot is modeled as a differential drive chassis equipped with two primary sensors:
+    </p>
+    <ul>
+        <li><strong>Camera:</strong> Mounted on the front chassis for visual lane detection (RGB 800x600 resolution).</li>
+        <li><strong>Lidar (Laser Scanner):</strong> 360-degree range finder used for obstacle detection and distance measurement.</li>
+        <li><strong>Odometer:</strong> Provides pose estimation (x, y, yaw) relative to the starting point.</li>
+    </ul>
+
+    <div class="image-placeholder">
+        [Insert Image: Screenshot of your robot in Gazebo showing the Chassis, Lidar, and Camera]
+    </div>
+
+    <h2>2.2 Software Architecture</h2>
+    <p>
+        The software runs on Ubuntu 24.04 and utilizes the following nodes:
+    </p>
+    <ul>
+        <li><strong>Simulation Node:</strong> <code>ros_gz_sim</code> runs the physics engine and world environment.</li>
+        <li><strong>Bridge Node:</strong> <code>ros_gz_bridge</code> transfers topics (cmd_vel, scan, image, odom) between ROS 2 and Gazebo.</li>
+        <li><strong>Controller Node:</strong> Custom Python scripts (<code>phase1_lane_keeping.py</code> and <code>phase2_final_logic.py</code>) that process sensor data and publish velocity commands.</li>
+    </ul>
+    
+    
+
+    <h1>3. Control Strategy: Phase 1 (Lane Keeping)</h1>
+    <p>
+        The objective of Phase 1 is to keep the robot centered within a lane and stop upon detecting a green finish line.
+    </p>
+
+    <h3>3.1 Computer Vision Pipeline</h3>
+    <p>
+        We utilize the <strong>OpenCV</strong> library to process raw images from the robot's camera. The pipeline consists of the following steps:
+    </p>
+    <ol>
+        <li><strong>Image Acquisition:</strong> Subscribing to <code>/camera/image_raw</code>.</li>
+        <li><strong>Region of Interest (ROI):</strong> Cropping the image to focus only on the bottom 50% (the road surface).</li>
+        <li><strong>Color Thresholding:</strong> 
+            <ul>
+                <li><em>White Mask:</em> Isolates the lane markings.</li>
+                <li><em>Green Mask:</em> Isolates the finish line.</li>
+            </ul>
+        </li>
+        <li><strong>Centroid Calculation:</strong> Using Image Moments to find the center of mass ($C_x$) of the white pixels.</li>
+    </ol>
+
+    <div class="image-placeholder">
+        [Insert Image: The OpenCV window showing the White Mask and Black Background]
+    </div>
+
+    <h3>3.2 Control Logic</h3>
+    <p>
+        A Proportional Controller (P-Controller) is used to steer the robot. The error is calculated as the deviation of the lane centroid from the image center.
+    </p>
+    <p style="text-align: center; font-style: italic;">
+        Error = $C_x$ - (ImageWidth / 2)<br>
+        Angular Velocity = - (Kp * Error)
+    </p>
+    <p>
+        <strong>Stop Condition:</strong> If the number of green pixels in the ROI exceeds a threshold (20,000 pixels), the robot publishes a zero-velocity command to <code>/cmd_vel</code>.
+    </p>
+
+    <h1>4. Control Strategy: Phase 2 (Obstacle Avoidance)</h1>
+    <p>
+        Phase 2 is a complex navigation task requiring the robot to switch lanes to avoid static obstacles. We implemented a <strong>Zone-Based Logic</strong> combined with <strong>Adaptive Velocity Control</strong>.
+    </p>
+
+    <h3>4.1 Sensor Fusion & Filtering</h3>
+    <p>
+        To avoid false positives from the track walls, we implemented a <strong>Cartesian Filter</strong> on the Lidar data. Instead of relying on raw polar coordinates (angle/distance), we convert the scan to (X, Y) coordinates relative to the robot.
+    </p>
+    <ul>
+        <li><strong>X-Limit:</strong> Look ahead up to 2.5 meters.</li>
+        <li><strong>Y-Limit:</strong> Look only within the lane width (+/- 0.18 meters).</li>
+    </ul>
+    <p>This ensures the robot detects obstacles <em>inside</em> the lane but ignores walls <em>outside</em> the lane.</p>
+
+    <h3>4.2 System Flowchart (Logic)</h3>
+    <p>The decision-making process is governed by a counter-based state machine:</p>
+    <div style="border: 1px solid #ccc; padding: 15px; background: #f9f9f9;">
+        <strong>Start:</strong> Robot in Right Lane (Target Y = -0.2)<br>
+        ⬇<br>
+        <strong>Scan:</strong> Is obstacle distance < 1.5m? AND Counter == 0?<br>
+        ⬇ <em>(Yes)</em><br>
+        <strong>Action 1:</strong> Switch Target to Left Lane (Y = 0.2). Increment Counter to 1.<br>
+        ⬇<br>
+        <strong>Continue:</strong> Robot stabilizes in Left Lane.<br>
+        ⬇<br>
+        <strong>Scan:</strong> Is obstacle distance < 1.0m? AND Counter == 1?<br>
+        ⬇ <em>(Yes - Late Detection for Sharp Turn)</em><br>
+        <strong>Action 2:</strong> Switch Target to Right Lane (Y = -0.2). Slow down speed. Increment Counter to 2.<br>
+        ⬇<br>
+        <strong>Finish:</strong> Drive to X = 10.0m and Stop.
+    </div>
+
+    
+
+[Image of flowchart diagram]
+
+
+    <h3>4.3 The Adaptive PD Controller</h3>
+    <p>
+        To ensure smooth transitions without oscillation ("snaking") and avoid hitting obstacle edges, we implemented a specialized PD Controller:
+    </p>
+    <p style="text-align: center; font-style: italic;">
+        Angular Z = (Kp * Lateral_Error) - (Kd * Yaw_Angle)
+    </p>
+    <p>
+        <strong>Adaptive Speed:</strong> When a sharp maneuver is required (Obstacle 2), the linear velocity is automatically reduced from 0.33 m/s to 0.15 m/s, allowing for a tighter turning radius.
+    </p>
+
+    <h1>5. Implementation & Results</h1>
+    <p>
+        The system was tested in the Gazebo simulation environment. 
+    </p>
+    <h3>Phase 1 Results</h3>
+    <p>
+        The robot successfully tracked the center line with minimal oscillation. Upon reaching the 10-meter mark, the green line detection triggered immediately, bringing the robot to a complete halt.
+    </p>
+
+    <h3>Phase 2 Results</h3>
+    <p>
+        The final logic successfully navigated the double-obstacle course.
+        <br>
+        <strong>Obstacle 1:</strong> Detected at 1.5m, resulting in a smooth lane change to the left.
+        <br>
+        <strong>Obstacle 2:</strong> Detected at 1.0m. The adaptive controller reduced speed, executed a sharp right turn to avoid the obstacle edge, and stabilized back into the right lane.
+    </p>
+    
+    <div class="image-placeholder">
+        [Insert Image: Screenshot of the robot successfully passing the second obstacle]
+    </div>
+
+    <h1>6. Conclusion</h1>
+    <p>
+        This project demonstrated the efficacy of combining Odometry-based positioning with Lidar-based perception. While Computer Vision (Phase 1) is effective for lane following, the Position-Based Control (Phase 2) proved superior for precise maneuvering and obstacle avoidance. The implementation of Cartesian filtering and adaptive velocity control solved common issues such as wall interference and corner collisions.
+    </p>
+
+</body>
+</html>
